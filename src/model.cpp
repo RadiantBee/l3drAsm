@@ -1,4 +1,5 @@
 #include "model.h"
+#include <iostream>
 
 /*
  * Command call must contain filename of the .obj model
@@ -71,6 +72,21 @@ Model::Model(int argc, char** argv)
     if(filename.empty())
         showMsgAndExit("No filename was specified!\n");
 
+}
+
+bool Model::loadOBJ()
+{
+    std::cout << "Lodaing data from file...\n";
+    std::ifstream objFile("models/"+filename);
+    if(!objFile.is_open())
+        return false;
+    std::string line;
+    while(std::getline(objFile, line))
+    {
+        // TODO: add obj parsing
+    }
+    objFile.close();
+    return true;
 }
 
 void Model::showInitHelp()

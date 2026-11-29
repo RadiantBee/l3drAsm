@@ -6,7 +6,7 @@
 #ifndef LINMATH_H_HEADERS
 #define LINMATH_H_HEADERS
 #endif
-#define _WINDOWS_ 
+#define _WINDOWS_
 
 #include "lib/GLFW/deps/linmath.h"
  
@@ -16,9 +16,6 @@
 
 #include "src/model.h"
 
-typedef float vec2[2];
-typedef float vec3[3];
- 
 typedef struct Vertex
 {
     vec2 pos;
@@ -72,6 +69,11 @@ int main(int argc, char* argv[])
     
     obj.showFields();
 
+    if(!obj.loadOBJ())
+    {
+        std::cerr << "Wasn't able to load .obj!\n";
+        return -1;
+    }
 
     glfwSetErrorCallback(error_callback);
  
@@ -158,4 +160,3 @@ int main(int argc, char* argv[])
     glfwTerminate();
     exit(EXIT_SUCCESS);
 }
- 
