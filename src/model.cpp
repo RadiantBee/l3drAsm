@@ -1,4 +1,5 @@
 #include "model.h"
+#include <filesystem>
 #include <iostream>
 
 /*
@@ -77,7 +78,8 @@ Model::Model(int argc, char** argv)
 bool Model::loadOBJ()
 {
     std::cout << "Lodaing data from file...\n";
-    std::ifstream objFile("models/"+filename);
+    std::filesystem::path objPath = std::filesystem::path("..") / ".." / ".." / "models" / filename;
+    std::ifstream objFile(objPath);
     if(!objFile.is_open())
         return false;
     std::string line;
